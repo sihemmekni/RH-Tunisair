@@ -2,27 +2,30 @@ package tn.tunisair.rh.controller;
 
 import org.springframework.web.bind.annotation.*;
 import tn.tunisair.rh.entity.Employe;
-import tn.tunisair.rh.repository.EmployeRepository;
+import tn.tunisair.rh.service.EmployeService; // On importe le Service, plus le Repo
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/employes")
+@CrossOrigin("*")
 public class EmployeController {
 
-    private final EmployeRepository employeRepository;
+    // On utilise le Service ici
+    private final EmployeService employeService;
 
-    public EmployeController(EmployeRepository employeRepository) {
-        this.employeRepository = employeRepository;
+    public EmployeController(EmployeService employeService) {
+        this.employeService = employeService;
     }
 
     @GetMapping
     public List<Employe> getAll() {
-        return employeRepository.findAll();
+        // Le controller demande au service, qui demande au repo
+        return employeService.recupererTousLesEmployes();
     }
 
     @PostMapping
     public Employe create(@RequestBody Employe employe) {
-        return employeRepository.save(employe);
+        return employeService.ajouterEmploye(employe);
     }
 }
