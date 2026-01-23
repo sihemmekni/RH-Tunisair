@@ -10,6 +10,7 @@ public class FicheDePaie {
     private Long id;
     private int mois;
     private int annee;
+    private Double salaireBrut;
     private Double salaireNet;
     private String lienFichier;
 

@@ -5,6 +5,7 @@ import tn.tunisair.rh.entity.FicheDePaie;
 import tn.tunisair.rh.repository.FicheDePaieRepository;
 import java.util.List;
 
+
 @Service
 public class FicheDePaieServiceImpl implements FicheDePaieService {
     private final FicheDePaieRepository ficheDePaieRepository;
